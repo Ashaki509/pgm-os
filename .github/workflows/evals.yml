@@ -1,0 +1,51 @@
+name: Evals
+
+# Runs the eval suite on demand. Each run uses real model calls on the
+# account behind the ANTHROPIC_API_KEY repository secret, so it does not run
+# on every pull request. Start it from the Actions tab before a release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: "Case name glob (leave empty for all cases)"
+        required: false
+        default: ""
+      max_cost_usd:
+        description: "Stop when estimated spend reaches this many US dollars"
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CASE: ${{ github.event.inputs.case }}
+          MAX_COST: ${{ github.event.inputs.max_cost_usd }}
+        run: |
+          args=(. --trust-plugin --scaffold --no-publish --json results.json --threshold 0.8 --max-cost-usd "$MAX_COST")
+          if [ -n "$CASE" ]; then args+=(--case "$CASE"); fi
+          claude plugin eval "${args[@]}"
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: results.json
+          if-no-files-found: ignore

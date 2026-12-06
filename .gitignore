@@ -1,0 +1,10 @@
+# Eval run output
+evals/results/
+
+# Local tooling
+node_modules/
+.DS_Store
+*.log
+
+# Never commit a real program workspace; keep it in its own private repo
+pgm-workspace/

@@ -1,0 +1,17 @@
+{
+  "name": "pgm-os",
+  "description": "PgM OS: an open-source program management operating system for Claude.",
+  "owner": {
+    "name": "Ashaki Sorrell",
+    "url": "https://github.com/Ashaki509"
+  },
+  "plugins": [
+    {
+      "name": "pgm-os",
+      "source": "./",
+      "description": "Program management skills, workflows and sub-agents: RAID, dependencies, status, governance and benefits.",
+      "category": "productivity",
+      "tags": ["program-management", "pmo", "tpm"]
+    }
+  ]
+}

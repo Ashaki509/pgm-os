@@ -1,0 +1,57 @@
+{
+  "_note": "Fictional sample data for the Larkfield CRM migration example. Hidden in these messages: a new risk (API rate limit), an informal decision (training after kickoff, moved to 2027-01-25) and a blocker (dedupe sign-off).",
+  "channel": "#crm-migration",
+  "retrieved": "2026-12-07",
+  "messages": [
+    {
+      "ts": "2026-12-01T09:12:00",
+      "user": "Aisha Bello",
+      "text": "Rehearsal env is still the small one. Ticket CRM-133 has not moved. If we run rehearsal 1 on it, timings will be about 40% off."
+    },
+    {
+      "ts": "2026-12-01T10:03:00",
+      "user": "Jordan Ellis",
+      "text": "Thanks Aisha. I'll raise it at Friday's sponsor update if the environment request isn't approved by Wednesday."
+    },
+    {
+      "ts": "2026-12-02T14:40:00",
+      "user": "Tom Reyes",
+      "text": "Vendor checkpoint done. They're holding Jan 8 for the quoting API. New thing: their sandbox caps us at 60 calls a minute. Bulk quotes with 200 lines might hit that."
+    },
+    {
+      "ts": "2026-12-02T14:52:00",
+      "user": "Lena Ortiz",
+      "text": "60/min would hurt the mobile quoting screen too if several reps quote at once. Worth asking what the production limit is."
+    },
+    {
+      "ts": "2026-12-03T08:30:00",
+      "user": "Dev Sharma",
+      "text": "Talked with Gail and Priya this morning. We're going with training after the sales kickoff, starting Jan 25 instead of Jan 18. Gail is happy, reps won't miss kickoff."
+    },
+    {
+      "ts": "2026-12-03T11:15:00",
+      "user": "Aisha Bello",
+      "text": "Dedupe rules are ready (CRM-118) but I still need Priya's sign-off before I can load them for rehearsal 1. Can't start the rehearsal without it."
+    },
+    {
+      "ts": "2026-12-03T11:20:00",
+      "user": "Jordan Ellis",
+      "text": "I'll nudge Priya today."
+    },
+    {
+      "ts": "2026-12-04T09:05:00",
+      "user": "Lena Ortiz",
+      "text": "Mobile quoting screen demo went well in sprint review. Sales reps loved the price lookup. Still blocked on the real API for end-to-end."
+    },
+    {
+      "ts": "2026-12-04T16:22:00",
+      "user": "Joel Park",
+      "text": "SSO design review is scheduled for Dec 14. Earliest approval would be Dec 16 if no changes are needed."
+    },
+    {
+      "ts": "2026-12-05T10:47:00",
+      "user": "Rita Chen",
+      "text": "Reminder: any spend not committed by Dec 15 falls into next year's budget. The $18k test environment needs a PO before then."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate the plugin and marketplace
+        run: claude plugin validate . --strict
+
+      - name: Test the session-start script
+        run: node --test tests/*.test.js
+
+      - name: Run the session check on the example program
+        run: node scripts/session-brief.js --workspace examples/workspace --today 2026-12-07
