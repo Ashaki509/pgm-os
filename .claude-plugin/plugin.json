@@ -1,0 +1,30 @@
+{
+  "name": "pgm-os",
+  "displayName": "PgM OS",
+  "version": "0.1.0-dev",
+  "description": "Program management skills, workflows and sub-agents for Claude: RAID, dependencies, status, governance and benefits, connected to Jira, Confluence, Slack, Google Workspace and Microsoft 365.",
+  "author": {
+    "name": "Ashaki Sorrell",
+    "url": "https://github.com/Ashaki509"
+  },
+  "homepage": "https://github.com/Ashaki509/pgm-os",
+  "repository": "https://github.com/Ashaki509/pgm-os",
+  "privacyPolicyUrl": "https://github.com/Ashaki509/pgm-os/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/Ashaki509/pgm-os/issues",
+  "license": "MIT",
+  "keywords": [
+    "program-management",
+    "pmo",
+    "tpm",
+    "raid",
+    "governance",
+    "status-report"
+  ],
+  "userConfig": {
+    "workspace_dir": {
+      "type": "directory",
+      "title": "Program workspace folder",
+      "description": "Folder where PgM OS keeps your profile and one folder per program. Leave it empty and /pgm-os:onboarding will help you pick one."
+    }
+  }
+}

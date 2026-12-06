@@ -1,0 +1,137 @@
+{
+  "_note": "Fictional sample data for the Larkfield CRM migration example. Shaped like a simplified Jira search result.",
+  "project": "CRM",
+  "retrieved": "2026-12-07",
+  "issues": [
+    {
+      "key": "CRM-100",
+      "type": "Epic",
+      "summary": "CRM migration program",
+      "status": "In Progress",
+      "assignee": "Jordan Ellis",
+      "updated": "2026-12-04",
+      "links": []
+    },
+    {
+      "key": "CRM-112",
+      "type": "Story",
+      "summary": "Configure account, contact and opportunity objects",
+      "status": "Done",
+      "assignee": "Lena Ortiz",
+      "epic": "CRM-100",
+      "updated": "2026-11-20",
+      "links": []
+    },
+    {
+      "key": "CRM-118",
+      "type": "Task",
+      "summary": "Write ContactBase dedupe rules",
+      "status": "In Review",
+      "assignee": "Aisha Bello",
+      "epic": "CRM-100",
+      "updated": "2026-12-03",
+      "links": [{ "type": "blocks", "key": "CRM-125" }]
+    },
+    {
+      "key": "CRM-121",
+      "type": "Task",
+      "summary": "ERP vendor: deliver quoting API test endpoint",
+      "status": "Blocked",
+      "assignee": "Tom Reyes",
+      "epic": "CRM-100",
+      "labels": ["vendor", "critical-path"],
+      "due": "2027-01-08",
+      "updated": "2026-12-02",
+      "links": [
+        { "type": "blocks", "key": "CRM-122" },
+        { "type": "blocks", "key": "CRM-130" }
+      ]
+    },
+    {
+      "key": "CRM-122",
+      "type": "Story",
+      "summary": "Build quote sync between CRM and ERP",
+      "status": "In Progress",
+      "assignee": "Tom Reyes",
+      "epic": "CRM-100",
+      "updated": "2026-12-04",
+      "links": [{ "type": "is blocked by", "key": "CRM-121" }]
+    },
+    {
+      "key": "CRM-125",
+      "type": "Task",
+      "summary": "Migration rehearsal 1",
+      "status": "To Do",
+      "assignee": "Aisha Bello",
+      "epic": "CRM-100",
+      "due": "2026-12-11",
+      "updated": "2026-12-01",
+      "links": [
+        { "type": "is blocked by", "key": "CRM-118" },
+        { "type": "is blocked by", "key": "CRM-133" }
+      ]
+    },
+    {
+      "key": "CRM-130",
+      "type": "Task",
+      "summary": "Integration test cycle 1",
+      "status": "To Do",
+      "assignee": "Tom Reyes",
+      "epic": "CRM-100",
+      "due": "2027-01-22",
+      "updated": "2026-11-28",
+      "links": [{ "type": "is blocked by", "key": "CRM-121" }]
+    },
+    {
+      "key": "CRM-133",
+      "type": "Task",
+      "summary": "Provision production-sized rehearsal environment",
+      "status": "To Do",
+      "assignee": "Aisha Bello",
+      "epic": "CRM-100",
+      "updated": "2026-11-24",
+      "links": [{ "type": "blocks", "key": "CRM-125" }]
+    },
+    {
+      "key": "CRM-136",
+      "type": "Story",
+      "summary": "Mobile quoting screen",
+      "status": "In Progress",
+      "assignee": "Lena Ortiz",
+      "epic": "CRM-100",
+      "updated": "2026-12-04",
+      "links": [{ "type": "is blocked by", "key": "CRM-122" }]
+    },
+    {
+      "key": "CRM-140",
+      "type": "Task",
+      "summary": "Security review: CRM single sign-on design",
+      "status": "Waiting for Review",
+      "assignee": "Joel Park",
+      "epic": "CRM-100",
+      "updated": "2026-11-23",
+      "links": [{ "type": "blocks", "key": "CRM-150" }]
+    },
+    {
+      "key": "CRM-145",
+      "type": "Task",
+      "summary": "North region training plan",
+      "status": "Done",
+      "assignee": "Dev Sharma",
+      "epic": "CRM-100",
+      "updated": "2026-11-20",
+      "links": []
+    },
+    {
+      "key": "CRM-150",
+      "type": "Task",
+      "summary": "North region pilot go-live",
+      "status": "To Do",
+      "assignee": "Dev Sharma",
+      "epic": "CRM-100",
+      "due": "2027-02-15",
+      "updated": "2026-11-30",
+      "links": [{ "type": "is blocked by", "key": "CRM-140" }]
+    }
+  ]
+}
