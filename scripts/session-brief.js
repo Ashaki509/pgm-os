@@ -129,9 +129,40 @@ function looksLikeUnsetValue(value) {
   return !value || /^\$\{.*\}$/.test(value.trim());
 }
 
+function isFile(filePath) {
+  try {
+    return fs.statSync(filePath).isFile();
+  } catch (error) {
+    return false;
+  }
+}
+
+// A folder is a workspace when it holds profile.md or a programs/ folder.
+function looksLikeWorkspace(dir) {
+  return isFile(path.join(dir, 'profile.md')) || isDirectory(path.join(dir, 'programs'));
+}
+
+// Claude Code cloud sessions (claude.ai/code) set CLAUDE_CODE_REMOTE=true.
+// Their machine is temporary: only files inside the session's repository
+// survive, and only if they are committed and pushed.
+function isCloudSession(env) {
+  return String((env || process.env).CLAUDE_CODE_REMOTE || '').toLowerCase() === 'true';
+}
+
+function isInsideGitRepo(dir) {
+  let current = path.resolve(dir);
+  for (;;) {
+    if (fs.existsSync(path.join(current, '.git'))) return true;
+    const parent = path.dirname(current);
+    if (parent === current) return false;
+    current = parent;
+  }
+}
+
 // Finds the workspace in this order: --workspace, the plugin setting, the
-// pointer file onboarding saves, then a pgm-workspace folder in the project
-// or the home folder.
+// pointer file onboarding saves, the project folder itself when it is a
+// workspace (for example a private repo used as one), then a pgm-workspace
+// folder in the project or the home folder.
 function resolveWorkspace(options) {
   const env = options.env || process.env;
   const candidates = [];
@@ -144,6 +175,7 @@ function resolveWorkspace(options) {
     if (pointer && pointer.trim()) candidates.push(pointer.trim());
   }
   const projectDir = env.CLAUDE_PROJECT_DIR || options.cwd;
+  if (projectDir && looksLikeWorkspace(projectDir)) candidates.push(projectDir);
   if (projectDir) candidates.push(path.join(projectDir, WORKSPACE_FOLDER_NAME));
   candidates.push(path.join(options.home || os.homedir(), WORKSPACE_FOLDER_NAME));
 
@@ -293,7 +325,12 @@ function buildBrief(workspace, todayIsoValue) {
   } else {
     lines.push(`Active programs: ${findings.programs.join(', ')}.`);
   }
-  if (findings.profile) lines.push(`${findings.profile} Ask the user what has changed.`);
+  if (findings.profile) {
+    const next = /^No profile/.test(findings.profile)
+      ? 'Suggest /pgm-os:onboarding to create it.'
+      : 'Ask the user what has changed.';
+    lines.push(`${findings.profile} ${next}`);
+  }
   lines.push(...formatItems('RAID items not reviewed in 14 days', findings.raid));
   lines.push(...formatItems('Milestones due in the next 7 days or past due', findings.milestones));
   lines.push(...formatItems('Actions past their due date', findings.actions));
@@ -313,6 +350,28 @@ function buildBrief(workspace, todayIsoValue) {
 const NO_WORKSPACE_TEXT =
   'PgM OS is installed but no program workspace was found. ' +
   'If the user asks about their programs, suggest running /pgm-os:onboarding.';
+
+const CLOUD_NO_WORKSPACE_TEXT =
+  'This is a Claude Code cloud session, so its machine is temporary. If the user sets up PgM OS here, ' +
+  'follow the onboarding skill: offer a folder on their own computer through the Claude desktop app, or a ' +
+  'private GitHub repository selected for this session, and say plainly that files saved anywhere else are lost.';
+
+// Returns a warning when program files sit on a temporary cloud machine
+// outside any git repository, or null when the location lasts.
+function storageWarning(workspace, env) {
+  if (!isCloudSession(env)) return null;
+  if (isInsideGitRepo(workspace)) {
+    return (
+      'Storage: this workspace is inside a git repository on a cloud machine. Changes last only after they are ' +
+      'committed and pushed, so at the end of any session that changed program files, offer to commit and push them.'
+    );
+  }
+  return (
+    'Storage warning: this workspace is on a temporary cloud machine and is not in a git repository, so it will be ' +
+    'lost when this session ends. Tell the user once, and offer to move it to a private GitHub repository or to a ' +
+    'folder on their own computer through the Claude desktop app.'
+  );
+}
 
 // ---------- entry point ----------
 
@@ -350,10 +409,11 @@ function main() {
   let text;
   let findings = null;
   if (!workspace) {
-    text = NO_WORKSPACE_TEXT;
+    text = isCloudSession(process.env) ? `${NO_WORKSPACE_TEXT} ${CLOUD_NO_WORKSPACE_TEXT}` : NO_WORKSPACE_TEXT;
   } else {
     const brief = buildBrief(workspace, today);
-    text = brief.text;
+    const warning = storageWarning(workspace, process.env);
+    text = warning ? `${brief.text}\n${warning}` : brief.text;
     findings = brief.findings;
   }
 
@@ -384,4 +444,6 @@ module.exports = {
   resolveWorkspace,
   collectFindings,
   buildBrief,
+  isCloudSession,
+  storageWarning,
 };

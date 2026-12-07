@@ -13,10 +13,13 @@ Try these in order and use the first folder that exists:
 
 1. **The plugin setting:** `${user_config.workspace_dir}`. Use it if it shows a folder path. Skip it if it is empty or still reads as a `${...}` placeholder.
 2. **The pointer file** that onboarding saves: `${CLAUDE_PLUGIN_DATA}/workspace-path.txt`.
-3. **A `pgm-workspace` folder** in the current project folder, then in the user's home folder.
-4. **In Cowork or the desktop app:** a folder the user has connected that holds `profile.md` or a `programs/` folder.
+3. **The current project folder itself**, when it holds `profile.md` or a `programs/` folder (for example, a private repository used as the workspace).
+4. **A `pgm-workspace` folder** in the current project folder, then in the user's home folder.
+5. **In Cowork or the desktop app:** a folder the user has connected that holds `profile.md` or a `programs/` folder.
 
 If none exists, say PgM OS is not set up yet and offer `/pgm-os:onboarding`. Do not create files without asking.
+
+**Check that the workspace lasts.** In a Claude Code cloud session (`CLAUDE_CODE_REMOTE` is `true`), the machine is temporary. A workspace inside the session's git repository lasts only once changes are committed and pushed. A workspace anywhere else is lost when the session ends: tell the user once, and offer to move it to a private GitHub repository or to a folder on their own computer through the Claude desktop app. The session-start note says which case applies.
 
 If you cannot read files at all here (for example in plain chat), say so in one line, and ask the user to paste the file you need or to work in Claude Code or Cowork.
 
@@ -75,6 +78,7 @@ Mention these once, briefly, when the user starts working on a program. Do not r
 6. **Reports go to history.** Save finished status reports and health checks as `history/YYYY-MM-DD-<type>.md`.
 7. **Nothing leaves the workspace** from this skill. Posting to Slack, Jira, Confluence, email or Teams is a separate, drafted step that needs its own yes.
 8. **No secrets.** Never store passwords, tokens or personal data that the program does not need.
+9. **Workspace in a git repository:** when the workspace is inside a git repository and you changed program files, offer at the end of the task to commit and push them, with a short message such as `Update CRM migration RAID log`. In a cloud session this is the only way the changes survive. Commit and push only after a yes, and never to a public repository.
 
 ## 7. Loose updates
 

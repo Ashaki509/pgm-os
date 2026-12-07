@@ -76,6 +76,46 @@ test('finds the workspace from the plugin setting, then the pointer file, then t
   assert.equal(brief.resolveWorkspace({ env: {}, home: path.join(temp, 'nobody') }), null);
 });
 
+test('a project folder that is itself a workspace is found, for example a private repo', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pgm-os-repo-'));
+  fs.mkdirSync(path.join(temp, 'programs'));
+  fs.writeFileSync(path.join(temp, 'profile.md'), '---\nlast_updated: 2026-12-01\n---\n');
+  assert.equal(brief.resolveWorkspace({ env: { CLAUDE_PROJECT_DIR: temp }, home: path.join(temp, 'nobody') }), temp);
+});
+
+test('a project folder without program files is not mistaken for a workspace', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pgm-os-code-'));
+  fs.writeFileSync(path.join(temp, 'README.md'), '# some code\n');
+  assert.equal(brief.resolveWorkspace({ env: { CLAUDE_PROJECT_DIR: temp }, home: path.join(temp, 'nobody') }), null);
+});
+
+test('storage warning: none locally, temporary in a cloud session, commit reminder inside a git repo', () => {
+  const plain = fs.mkdtempSync(path.join(os.tmpdir(), 'pgm-os-plain-'));
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'pgm-os-git-'));
+  fs.mkdirSync(path.join(repo, '.git'));
+  fs.mkdirSync(path.join(repo, 'pgm-workspace'));
+
+  assert.equal(brief.isCloudSession({}), false);
+  assert.equal(brief.isCloudSession({ CLAUDE_CODE_REMOTE: 'true' }), true);
+  assert.equal(brief.storageWarning(plain, {}), null);
+  assert.match(brief.storageWarning(plain, { CLAUDE_CODE_REMOTE: 'true' }), /temporary cloud machine/);
+  assert.match(
+    brief.storageWarning(path.join(repo, 'pgm-workspace'), { CLAUDE_CODE_REMOTE: 'true' }),
+    /committed and pushed/,
+  );
+});
+
+test('hook mode in a cloud session with no workspace explains that the machine is temporary', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pgm-os-cloud-'));
+  const output = execFileSync('node', [SCRIPT, '--hook'], {
+    input: JSON.stringify({ cwd: temp }),
+    env: { PATH: process.env.PATH, HOME: temp, CLAUDE_CODE_REMOTE: 'true' },
+  }).toString();
+  const context = JSON.parse(output).hookSpecificOutput.additionalContext;
+  assert.match(context, /cloud session/);
+  assert.match(context, /private GitHub repository/);
+});
+
 test('hook mode prints a SessionStart envelope and exits 0 with no workspace', () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pgm-os-hook-'));
   const output = execFileSync('node', [SCRIPT, '--hook'], {

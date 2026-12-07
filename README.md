@@ -35,6 +35,18 @@ Open **Customize > Plugins**, add the marketplace `Ashaki509/pgm-os`, and instal
 
 Onboarding asks about ten questions about you, your tools and your first program, then creates your workspace. It takes about ten minutes. You can also just say *"set up PgM OS"*.
 
+### Where to keep your workspace
+
+Your workspace is PgM OS's memory, so keep it somewhere that lasts:
+
+| Where you use Claude | Keep the workspace in |
+| --- | --- |
+| Claude desktop app (Cowork or a local Code session) | A folder on your computer, such as `Documents\pgm-workspace`. Recommended. |
+| Claude Code in your terminal | A folder on your computer, such as `~/pgm-workspace` |
+| Cloud sessions at claude.ai/code | A **private** GitHub repo selected for the session. Changes last only once committed and pushed; PgM OS offers to do that. |
+
+A cloud session's machine is temporary, so a folder like `/home/user/pgm-workspace` there is lost when the session ends. Onboarding warns you if it detects this.
+
 ---
 
 ## How it works

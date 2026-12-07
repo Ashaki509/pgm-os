@@ -14,10 +14,22 @@ Use the program-memory skill to look for a workspace.
 - **Found:** say where it is and what it holds (the profile and the program names). Ask whether they want to update their profile, add a program, or leave it. Do not start over unless they ask.
 - **Not found:** continue.
 
-## Step 2: Choose the workspace folder
+## Step 2: Choose a workspace folder that lasts
+
+The workspace is the program's memory, so it must be somewhere that survives this session.
+
+**First, check whether this machine is temporary.** If you can run commands, run `printenv CLAUDE_CODE_REMOTE`. The value `true` means a Claude Code cloud session (claude.ai/code): its machine is temporary, and a new session starts on a fresh one. Treat the machine as temporary too when the home folder is a Linux path such as `/home/user` but the user says they work on Windows or a Mac. If you cannot tell, ask where they are running Claude.
+
+**On a temporary machine, do not suggest the home folder.** Say plainly that files saved there are lost when the session ends, then offer:
+
+1. **A folder on their own computer (recommended):** stop here and run `/pgm-os:onboarding` again from the Claude desktop app, in a Cowork task or a local Code session with a folder connected, for example `Documents\pgm-workspace` on Windows or `~/Documents/pgm-workspace` on a Mac.
+2. **A private GitHub repository:** if this session has a repository checked out, use its root folder as the workspace, but only after the user confirms the repository is **private**. Explain that changes last only after they are committed and pushed, and that you will offer to do that at the end of each session. If no repository is checked out, tell them to create a private repo (for example `pgm-workspace`), start a new cloud session with it selected, and run onboarding there.
+3. **Try it here anyway:** only if they just want to look around. Repeat that nothing will be kept.
+
+**On their own computer:**
 
 - If the plugin setting `${user_config.workspace_dir}` shows a folder path, use it.
-- Otherwise suggest a `pgm-workspace` folder in their home folder (in Claude Code) or inside the folder they connected (in Cowork), and let them name another.
+- Otherwise suggest a `pgm-workspace` folder in their home or Documents folder (in Claude Code) or inside the folder they connected (in Cowork), and let them name another.
 
 Tell them in two sentences: the folder holds plain Markdown files only they control, and keeping it in a private git repo gives them history. Program details should never go in a public repo.
 
@@ -61,7 +73,9 @@ Fill only what the user told you:
 
 ## Step 5: Remember the folder
 
-If the workspace did not come from the plugin setting and you can run commands, save its full path in the pointer file so the session-start check finds it:
+**Private repository as the workspace:** skip the pointer file, because the session-start check finds a workspace at the repository root on its own. Offer to commit and push the new files now, with a message such as `Set up PgM OS workspace`, and do it only after a yes.
+
+**On their own computer:** if the workspace did not come from the plugin setting and you can run commands, save its full path in the pointer file so the session-start check finds it:
 
 ```bash
 mkdir -p "${CLAUDE_PLUGIN_DATA}" && printf '%s\n' "<full workspace path>" > "${CLAUDE_PLUGIN_DATA}/workspace-path.txt"
@@ -81,3 +95,4 @@ Close with:
 2. What they can do now: ask anything about the program, for example "what's at risk?" or "what's due this week?", and PgM OS will answer from their files.
 3. That the workflow commands (`/pgm-os:new-program`, `/pgm-os:brief-me`, `/pgm-os:status-report`, `/pgm-os:raid-review`, `/pgm-os:meeting`) arrive in the alpha.
 4. That they can change any answer by editing the files or by running onboarding again.
+5. **Repository workspace only:** that each session's changes last only once committed and pushed, and that PgM OS will offer to do this at the end of any session that changes program files.
