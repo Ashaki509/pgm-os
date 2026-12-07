@@ -4,6 +4,11 @@ All notable changes to PgM OS are listed here. Versions follow [semantic version
 
 ## [Unreleased]
 
+### Fixed
+
+- Onboarding no longer suggests a temporary folder in Claude Code cloud sessions (claude.ai/code). It warns that the machine is temporary and offers a folder on the user's computer through the desktop app, or a private GitHub repository.
+- The session-start check and program-memory now find a workspace at the root of the session's repository, warn when a cloud workspace is outside any repository, and remind the user to commit and push changes when it is inside one.
+
 ### Phase 0: foundations
 
 - Plugin manifest and one-entry marketplace, so PgM OS installs straight from GitHub.
